@@ -1,0 +1,158 @@
+Pre Interview Form Q1 26 Golang
+แบบสำรวจจะใช้เวลาประมาณ 4-5 ชม ในการทำให้เสร็จสมบูรณ์
+ตอบไทยหรืออังกฤษก็ได้
+When you submit this form, it will not automatically collect your details like name and email address unless you provide it yourself.
+Required
+1.ชื่อ สกุล
+Patcharapol
+2.โทร
+082-620-6915
+3.ความรับผิดชอบปัจจุบัน
+Enter your answer
+4.เงินเดือนปัจจุบัน
+37,500
+5.เงินเดือนที่คาดหวัง
+50,000
+6.สาเหตุของการหางานใหม่
+หมดสัญญากับไซต์งานเก่า
+7.Email
+geetayuri@gmail.com
+8.For the following pseudocode functions, choose the big O notation that accurately describes its worst-case complexity.
+
+function displayPairsFromList(elements: Array<Int>)
+     i: Int = 0 
+     size: Int = elements.count() 
+     loop (while i < size) 
+          j: Int = 0 
+          loop (while j < size) 
+              display(elements[i] + ", " + elements[j]) 
+              j = j + 1 
+          end loop 
+          i = i + 1 
+     end loop 
+end function
+
+O(1)
+
+O(n)
+
+O(n^2)
+
+O(log n)
+
+O(n log n)
+
+O(2 ^ n)
+
+Other
+9.For the following pseudocode functions, choose the big O notation that accurately describes its worst-case complexity.
+
+function recursive(number: Int): Int
+     if (number <= 1)
+          return number
+     end if
+     return recursive(number - 4) + recursive(number - 2)
+end function
+
+O(1)
+
+O(n)
+
+O(n^2)
+
+O(log n)
+
+O(n log n)
+
+O(2 ^ n)
+
+Other
+10.For the following pseudocode functions, choose the big O notation that accurately describes its worst-case complexity.
+
+function findItem(item: string, collection: string[]) {
+      return collection.indexOf(item);
+}
+
+O(1)
+
+O(n)
+
+O(n^2)
+
+O(log n)
+
+O(n log n)
+
+O(2^n)
+
+Other
+11.Please provide accesible repo of Golang project that serve below requirements
+
+Non Functional Requirement:
+- Unit test
+-- Component test (E2E within service)-- user case unit test (orchrestrator)-- service/domain unit test (function)-- repository unit test (integration)
+- Swagger for API Document /api-docs
+- How to start service
+- Clean architecture and dependency injection- DB: PosgresQLGiven:
+ API Service has following configuration
+         - Rest API Spec
+    Create Product    POST /product
+       BODY {
+           name: string,           description: string(nullable),           sale_price: double (nullable),
+           price: double,
+       }
+       Response {
+           successful: bool,
+           error_code: "string",
+           data: null | {
+               data1: "string"
+               data2: "string"
+           }
+       }
+
+    Patch product รองรับการส่งเข้ามาเฉพาะ field ที่ต้องการแก้ไขและเขียนทับเฉพาะ field นั้น    PATCH /product/{id}
+       BODY {
+           name: string (allow undefined),                      description: string(allow undefined,nullable),                      sale_price: double (allow undefined, nullable),
+           price: double(allow undefined),
+       }
+       Response {
+           successful: bool,
+           error_code: "string",
+       }
+ 
+
+Enter your answer
+12.Please write a golang project with unit test:
+
+For implementing function with this interface
+    merge (int[] collection_1, int[] collection_2, int[] collection_3) : int []
+That returns sorted array by ascending.
+
+given
+     collection_1 already sorted from max to min
+     collection_2, collection_3 already sorted from min(0) to max
+
+Please provide accessible repo of golang project with unit test
+and provide how to setup dependency and execute code and unit test
+
+Note: Don't allow to use any sort function
+Enter your answer
+13.Please explain what is man in the middle
+Enter your answer
+14.Please explain how to prevent man in the middle, as a web developer
+Enter your answer
+15.As a web developer, if we need to implement rsa encryption for a large content on web client side before submit to server.
+
+Please provide solution 
+1. how to submit this data to server.
+2. Please provide a library or command that be used for any encryption
+3. Why you use that library or command
+Enter your answer
+16.Please provide your MBTI personality
+
+Please complete questionnaire in this url: ihttps://www.16personalities.com/
+and share your result
+Enter your answer
+17.With Gen AI making it easier for developers to code and learn new technologies, what unique value do you believe you bring to a team beyond just writing code—especially in ways AI can’t replace?
+Enter your answer
+Submit

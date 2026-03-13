@@ -1,0 +1,232 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Application API",
+    "version": "1.0.0",
+    "description": "API documentation for Application"
+  },
+  "basePath": "/api/v1",
+  "schemes": ["http", "https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/products": {
+      "post": {
+        "summary": "Create a new product",
+        "description": "Create a new product with name, description (nullable), sale_price (nullable), and price",
+        "operationId": "createProduct",
+        "tags": ["Products"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateProductRequest"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Product created successfully",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          },
+          "400": {
+            "description": "Invalid request body",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "patch": {
+        "summary": "Partially update a product",
+        "description": "Update one or more fields of an existing product. Omitted fields are not changed. Nullable fields (description, sale_price) accept null to clear the column.",
+        "operationId": "updateProduct",
+        "tags": ["Products"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "Product ID"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateProductRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product updated successfully",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          },
+          "404": {
+            "description": "Product not found",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          }
+        }
+      }
+    },
+    "/sorting": {
+      "post": {
+        "summary": "Merge and sort three integer arrays",
+        "description": "Accepts three integer arrays and returns a single array sorted ascending. collection_1 must be sorted descending (max to min); collection_2 and collection_3 must be sorted ascending (min to max).",
+        "operationId": "sortingMerge",
+        "tags": ["Common"],
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SortingRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sorted array returned successfully",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          },
+          "400": {
+            "description": "Invalid request body",
+            "schema": {
+              "$ref": "#/definitions/APIResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "CreateProductRequest": {
+      "type": "object",
+      "required": ["name", "price"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product name"
+        },
+        "description": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Product description (nullable)"
+        },
+        "sale_price": {
+          "type": "number",
+          "format": "double",
+          "x-nullable": true,
+          "description": "Sale price, must be greater than 0 if provided (nullable)"
+        },
+        "price": {
+          "type": "number",
+          "format": "double",
+          "description": "Product price, must be greater than 0"
+        }
+      }
+    },
+    "UpdateProductRequest": {
+      "type": "object",
+      "description": "All fields are optional. Omitted fields are not changed. Send null for description or sale_price to clear the column.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "New product name"
+        },
+        "description": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "New description; send null to clear"
+        },
+        "sale_price": {
+          "type": "number",
+          "format": "double",
+          "x-nullable": true,
+          "description": "New sale price; send null to clear"
+        },
+        "price": {
+          "type": "number",
+          "format": "double",
+          "description": "New price, must be greater than 0"
+        }
+      }
+    },
+    "SortingRequest": {
+      "type": "object",
+      "required": ["collection_1", "collection_2", "collection_3"],
+      "properties": {
+        "collection_1": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "description": "Integer array sorted descending (max to min)"
+        },
+        "collection_2": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "description": "Integer array sorted ascending (min to max)"
+        },
+        "collection_3": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "description": "Integer array sorted ascending (min to max)"
+        }
+      }
+    },
+    "APIResponse": {
+      "type": "object",
+      "properties": {
+        "successful": {
+          "type": "boolean",
+          "description": "Whether the request was successful"
+        },
+        "error_code": {
+          "type": "string",
+          "description": "Error code string, empty on success"
+        },
+        "data": {
+          "description": "Response payload"
+        }
+      }
+    }
+  }
+}
